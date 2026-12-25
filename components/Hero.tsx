@@ -3,34 +3,49 @@
 import ParticleText from "@/components/particleText";
 import { useEffect, useState } from "react";
 
-import { ToggleSwitch } from "./toggleSwitch";
 import CardHand from "./cardHand";
+import Hud from "./hud";
+import ScrollDirection from "./scrollDirection";
+import MatrixRain from "./matrixRain";
+import { useTheme } from "next-themes";
+import { CARDS } from "@/lib/cardData";
 
-const texts = ["CABASH", "I BUILD INTERFACES", "PICK A CARD"];
+const texts = [
+  "I'M BLESSING",
+  "A FRONTEND DEVELOPER",
+  "LETS PLAY A GAME",
+  "PICK A CARD",
+];
+const SECTIONS = ["PROJECTS", "EXPERIENCE", "THE OTHER SIDE", "CONTACT"];
 
 export default function Hero() {
-  const [theme, settheme] = useState(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved) return saved;
-    return window.matchMedia(`(prefer-color-scheme:dark))`).matches
-      ? "dark"
-      : "light";
-  });
+  const { resolvedTheme, setTheme } = useTheme();
+  const [open, setOpen] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+  useEffect(() => setMounted(true), []);
 
   function toggleTheme() {
-    settheme((prev) => (prev === "light" ? "dark" : "light"));
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
   }
 
   return (
     <section style={{ height: `${texts.length * 100}vh` }}>
-      <ToggleSwitch theme={theme} onToggle={toggleTheme} />
-      <CardHand />
-      <ParticleText texts={texts} theme={theme} />
+      <MatrixRain />
+      <Hud
+        stages={texts.length}
+        theme={mounted ? resolvedTheme : undefined}
+        onToggleTheme={toggleTheme}
+      />
+      <ParticleText
+        texts={texts}
+        theme={mounted ? resolvedTheme : "dark"}
+        extra={SECTIONS}
+        focus={open ? CARDS.findIndex((c) => c.id === open) : null}
+      />
+      <CardHand open={open} isOpen={setOpen} stages={texts.length} />
+
+      <ScrollDirection />
     </section>
   );
 }

@@ -2,28 +2,35 @@
 
 import { useEffect, useRef } from "react";
 
-type Theme = "dark" | "light";
+type Theme = "light" | "dark";
 
 const PALETTES = {
   dark: {
     blend: "lighter" as GlobalCompositeOperation,
-    a: "rgb(255, 60, 60)",
-    b: "rgb(60, 120, 255)",
-    c: "rgb(190, 200, 215)",
+    a: "rgb(255, 100, 20)",
+    b: "rgb(255, 185, 70)",
+    c: "rgb(255, 240, 225)",
   },
+
   light: {
     blend: "source-over" as GlobalCompositeOperation,
-    a: "rgba(0, 0, 0, 0.65)",
-    b: "rgba(0, 0, 0, 0.65)",
-    c: "rgb(0, 0, 0)",
+    a: " rgba(217, 72, 15, 0.75)",
+    b: " rgba(60, 90, 200, 0.6)",
+    c: "rgb(28, 21, 18)",
   },
 };
 
-type Props = { texts: string[]; theme: "dark" | "light" };
+type Props = {
+  texts: string[];
+  theme: "dark" | "light";
+  focus: number | null;
+  extra: string[];
+};
 type Pt = { x: number; y: number };
 type Particle = {
   x: number;
   y: number;
+
   pts: Pt[]; // one target per text
   rx: number;
   ry: number; // random scatter direction
@@ -32,7 +39,13 @@ type Particle = {
   jy: number; // grain shake
 };
 
-function samplePoints(text: string, w: number, h: number, gap: number): Pt[] {
+function samplePoints(
+  text: string,
+  w: number,
+  h: number,
+  gap: number,
+  yOff = 0,
+): Pt[] {
   const off = document.createElement("canvas");
   off.width = w;
   off.height = h;
@@ -47,7 +60,7 @@ function samplePoints(text: string, w: number, h: number, gap: number): Pt[] {
   o.fillStyle = "white";
   o.textAlign = "center";
   o.textBaseline = "middle";
-  o.fillText(text, w / 2, h / 2);
+  o.fillText(text, w / 2, h / 2 + yOff);
 
   const data = o.getImageData(0, 0, w, h).data;
   const pts: Pt[] = [];
@@ -64,9 +77,16 @@ function samplePoints(text: string, w: number, h: number, gap: number): Pt[] {
   return pts;
 }
 
-export default function ParticleText({ texts, theme }: Props) {
+export default function ParticleText({ texts, theme, focus, extra }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const themeRef = useRef<Theme>(theme);
+  const focusRef = useRef<number | null>(focus);
+  const lastFocus = useRef(0);
+
+  useEffect(() => {
+    focusRef.current = focus;
+    if (focus !== null) lastFocus.current = focus;
+  }, [focus]);
 
   useEffect(() => {
     themeRef.current = theme;
@@ -80,6 +100,7 @@ export default function ParticleText({ texts, theme }: Props) {
     let particles: Particle[] = [];
     let raf = 0;
     let smooth = 0;
+    let mix = 0;
     const mouse = { x: -9999, y: -9999 };
     const last = texts.length - 1;
 
@@ -92,7 +113,10 @@ export default function ParticleText({ texts, theme }: Props) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const gap = w < 700 ? 4 : 5;
-      const sets = texts.map((t) => samplePoints(t, w, h, gap));
+      const sets = [
+        ...texts.map((t) => samplePoints(t, w, h, gap)),
+        ...extra.map((t) => samplePoints(t, w, h, gap, -h * 0.28)),
+      ];
       const n = Math.max(...sets.map((s) => s.length));
 
       particles = Array.from({ length: n }, (_, k) => ({
@@ -124,11 +148,19 @@ export default function ParticleText({ texts, theme }: Props) {
       const burst = Math.sin(f2 * Math.PI); // 0 → 1 → 0
       const spread = Math.min(w, h) * 0.5;
 
+      mix += ((focusRef.current !== null ? 1 : 0) - mix) * 0.06;
+      const fb = Math.sin(mix * Math.PI);
+      const fIndex = last + 1 + lastFocus.current;
+
       for (const p of particles) {
         const a = p.pts[i];
         const b = p.pts[j];
-        const tx = a.x + (b.x - a.x) * e + p.rx * burst * spread;
-        const ty = a.y + (b.y - a.y) * e + p.ry * burst * spread;
+        const scrollX = a.x + (b.x - a.x) * e + p.rx * burst * spread;
+        const scrollY = a.y + (b.y - a.y) * e + p.ry * burst * spread;
+        const c = p.pts[fIndex];
+
+        const tx = scrollX + (c.x - scrollX) * mix + p.rx * fb * spread * 0.6;
+        const ty = scrollY + (c.y - scrollY) * mix + p.ry * fb * spread * 0.6;
 
         // mouse pull
         const dx = mouse.x - p.x;
@@ -187,7 +219,7 @@ export default function ParticleText({ texts, theme }: Props) {
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("resize", onResize);
     };
-  }, [texts]);
+  }, [texts, extra]);
 
   return (
     <canvas

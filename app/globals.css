@@ -1,13 +1,41 @@
 @import "tailwindcss";
 
 :root {
-    --bg-color: #07090b;
-    --text-color: #e8f1ec;
+    --bg: #0b0908; /* warm black */
+    --surface: #15110f;
+    --ink: #f3ece6;
+    --muted: #9a8f87;
+    --border: rgba(255, 100, 20, 0.7);
+    --accent: #ff7a1a; /* bright orange */
+
+    --p-a: rgb(255, 100, 20); /* orange fringe */
+    --p-b: rgb(255, 185, 70); /* amber fringe */
+    --p-c: rgb(255, 240, 225); /* warm white core */
+    --p-blend: lighter;
+    --rain: rgb(255, 122, 26);
+    --card-1: #3dff9a;
+    --card-2: #ff8a6b;
+    --card-3: #9db4ff;
+    --card-4: #9db4ff;
 }
 
 [data-theme="light"] {
-    --bg-color: #dfe2e4;
-    --text-color: #1a1a1a;
+    --bg: #c9c7c3;
+    --surface: #faf6f1;
+    --ink: #1c1512;
+    --muted: #6f655d;
+    --border: rgba(28, 21, 18, 0.14);
+    --accent: #d9480f; /* deeper orange, so it stays readable on cream */
+
+    --p-a: rgba(217, 72, 15, 0.75);
+    --p-b: rgba(60, 90, 200, 0.6);
+    --p-c: rgb(28, 21, 18);
+    --p-blend: multiply;
+    --rain: rgb(28, 21, 18);
+    --card-1: #0b2a1c;
+    --card-2: #3a140c;
+    --card-3: #141a3d;
+    --card-4: #141a3d;
 }
 
 html,
