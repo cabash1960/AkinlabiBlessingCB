@@ -132,10 +132,12 @@ export default function ParticleText({ texts, theme, focus, extra }: Props) {
     }
 
     function loop() {
-      const target = Math.min(
-        Math.max(window.scrollY / window.innerHeight, 0),
-        last,
-      );
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const target =
+        maxScroll > 0
+          ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) * last
+          : 0;
       smooth += (target - smooth) * 0.08;
 
       const i = Math.floor(smooth);
@@ -197,26 +199,36 @@ export default function ParticleText({ texts, theme, focus, extra }: Props) {
       raf = requestAnimationFrame(loop);
     }
 
-    function onMove(e: MouseEvent) {
+    function onMove(e: PointerEvent) {
+      if (e.pointerType !== "mouse") return; // ignore fingers
       mouse.x = e.clientX;
       mouse.y = e.clientY;
     }
+    function onLeave() {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    }
 
     let resizeTimer: ReturnType<typeof setTimeout>;
+    let lastW = window.innerWidth;
     function onResize() {
+      if (window.innerWidth === lastW) return; // height-only changes: ignore
+      lastW = window.innerWidth;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(init, 200);
     }
-
     init();
     loop();
-    window.addEventListener("mousemove", onMove);
+
+    window.addEventListener("pointermove", onMove);
+    document.addEventListener("mouseleave", onLeave);
     window.addEventListener("resize", onResize);
 
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(resizeTimer);
-      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("resize", onResize);
     };
   }, [texts, extra]);
