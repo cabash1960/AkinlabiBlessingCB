@@ -96,6 +96,9 @@ export default function ParticleText({ texts, theme, focus, extra }: Props) {
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
     let w = 0;
+    let dot = 2;
+    let split = 1.5;
+    let shake = 1.5;
     let h = 0;
     let particles: Particle[] = [];
     let raf = 0;
@@ -112,7 +115,11 @@ export default function ParticleText({ texts, theme, focus, extra }: Props) {
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const gap = w < 700 ? 4 : 5;
+      const small = w < 700;
+      const gap = small ? 3 : 5;
+      dot = small ? 1.5 : 2;
+      split = small ? 0.6 : 1.5;
+      shake = small ? 0.6 : 1.5;
       const sets = [
         ...texts.map((t) => samplePoints(t, w, h, gap)),
         ...extra.map((t) => samplePoints(t, w, h, gap, -h * 0.28)),
@@ -176,8 +183,8 @@ export default function ParticleText({ texts, theme, focus, extra }: Props) {
 
         p.x += (tx - p.x) * p.ease;
         p.y += (ty - p.y) * p.ease;
-        p.jx = (Math.random() - 0.5) * 1.5;
-        p.jy = (Math.random() - 0.5) * 1.5;
+        p.jx = (Math.random() - 0.5) * shake;
+        p.jy = (Math.random() - 0.5) * shake;
       }
 
       const pal = PALETTES[themeRef.current];
@@ -186,10 +193,9 @@ export default function ParticleText({ texts, theme, focus, extra }: Props) {
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = pal.blend;
 
-      const split = 1.5;
       ctx.fillStyle = pal.a;
       for (const p of particles)
-        ctx.fillRect(p.x + p.jx - split, p.y + p.jy, 2, 2);
+        ctx.fillRect(p.x + p.jx - split, p.y + p.jy, dot, dot);
       ctx.fillStyle = pal.b;
       for (const p of particles)
         ctx.fillRect(p.x + p.jx + split, p.y + p.jy, 2, 2);

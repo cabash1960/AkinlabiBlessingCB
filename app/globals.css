@@ -17,12 +17,14 @@
     --card-2: #ff8a6b;
     --card-3: #9db4ff;
     --card-4: #9db4ff;
+    --snow: rgba(255, 240, 225, 0.3);
 }
 
 [data-theme="light"] {
     --bg: #c9c7c3;
     --surface: #faf6f1;
     --ink: #1c1512;
+    --snow: rgba(90, 75, 65, 0.3);
     --muted: #6f655d;
     --border: rgba(28, 21, 18, 0.14);
     --accent: #d9480f; /* deeper orange, so it stays readable on cream */

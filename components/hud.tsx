@@ -19,7 +19,10 @@ export default function Hud({ stages, theme, onToggleTheme }: Props) {
 
   useEffect(() => {
     function onScroll() {
-      const progress = window.scrollY / window.innerHeight;
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        maxScroll > 0 ? (window.scrollY / maxScroll) * (stages - 1) : 0;
       setStage(Math.min(Math.round(progress), stages - 1) + 1);
     }
     onScroll();

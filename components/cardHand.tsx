@@ -32,7 +32,10 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
 
   useEffect(() => {
     function check() {
-      const progress = window.scrollY / window.innerHeight;
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        maxScroll > 0 ? (window.scrollY / maxScroll) * (stages - 1) : 0;
       setVisible(progress > stages - 1.5);
     }
     check();
@@ -59,7 +62,7 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
   return (
     <>
       <div
-        className={`fixed inset-x-0 bottom-0 z-10 transition-opacity duration-500 ${
+        className={`fixed inset-x-0 bottom-0 z-10 transition-opacity duration-500 px-4 ${
           visible
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
@@ -118,7 +121,7 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
         {open && (
           <motion.div
             layoutId={`card-${open}`}
-            className="fixed inset-x-0 bottom-0 top-[50vh] z-20 overflow-y-auto bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] p-6 text-[var(--ink)] sm:p-12"
+            className="fixed inset-x-0 bottom-0 top-[30vh] z-20 overflow-y-auto bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] p-6 text-[var(--ink)] sm:p-12"
             style={{ borderRadius: "24px 24px 0 0" }}
           >
             <button

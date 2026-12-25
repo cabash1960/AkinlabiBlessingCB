@@ -41,7 +41,7 @@ export default function MatrixRain() {
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.floor(w / (w < 700 ? 24 : 14));
+      const count = Math.floor(w / (w < 700 ? 36 : 14));
       drops = Array.from({ length: count }, (_, i) => {
         const near = i % 2 === 1;
         return {
