@@ -25,6 +25,8 @@ export default function Hero() {
 
   useEffect(() => setMounted(true), []);
 
+  const theme: "dark" | "light" = resolvedTheme === "light" ? "light" : "dark";
+
   function toggleTheme() {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   }
@@ -39,7 +41,7 @@ export default function Hero() {
       />
       <ParticleText
         texts={texts}
-        theme={mounted ? resolvedTheme : "dark"}
+        theme={theme}
         extra={SECTIONS}
         focus={open ? CARDS.findIndex((c) => c.id === open) : null}
       />

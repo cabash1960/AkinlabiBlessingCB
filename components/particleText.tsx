@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-type Theme = "light" | "dark";
+type Theme = "dark" | "light";
 
 const PALETTES = {
   dark: {

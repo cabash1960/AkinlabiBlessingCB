@@ -86,7 +86,7 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
                 x: off * spread,
                 y: isHover ? -30 : Math.abs(off) * 14,
               }}
-              className="absolute left-1/2  cursor-pointer  border-dashed border border-[var(--border)] bg-[var(--surface)]/70 p-4 text-left text-[var(--ink)]"
+              className="absolute left-1/2  cursor-pointer flex flex-col justify-items-start gap-4  border-dashed border border-[var(--border)] bg-[var(--surface)]/70 p-4 text-left text-[var(--ink)]"
               style={{
                 width: cardW,
                 height: cardH,
@@ -108,7 +108,7 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
                 </span>
               </div>
 
-              <Icon className="w-[64px]" />
+              <Icon className="w-[64px]  " />
             </motion.button>
           );
         })}
