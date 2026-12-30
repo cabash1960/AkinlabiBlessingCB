@@ -17,14 +17,14 @@ export function ToggleSwitch({
         type="button"
         arial-role="switch"
         arial-label="toggle button"
-        className={`${btn} ${theme === "dark" ? "pl-3" : ""} border border-[--border)] rounded-full px-2 `}
+        className={`${btn} border border-[var(--border)] rounded-full  `}
       >
         {theme === undefined ? (
-          <Circle size={24} color="white" strokeWidth={1} />
+          <Circle size={22} color="white" strokeWidth={1} />
         ) : theme === "dark" ? (
-          <Moon size={24} color="white" strokeWidth={1} />
+          <Moon size={22} color="white" strokeWidth={1} />
         ) : (
-          <Sun size={24} color="black" strokeWidth={1} />
+          <Sun size={22} color="black" strokeWidth={1} />
         )}
       </button>
     </div>

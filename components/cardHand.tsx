@@ -59,10 +59,13 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
     );
   }, [open]);
 
+  const activeCard = CARDS.find((c) => c.id === open);
+  const RenderedPage = activeCard?.pages;
+
   return (
     <>
       <div
-        className={`fixed inset-x-0 bottom-0 z-10 transition-opacity duration-500 px-4 ${
+        className={`fixed inset-x-0  bottom-0 z-10 transition-opacity duration-500 px-4 ${
           visible
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
@@ -89,7 +92,7 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
                 x: off * spread,
                 y: isHover ? -30 : Math.abs(off) * 14,
               }}
-              className="absolute left-1/2  cursor-pointer flex flex-col justify-items-start gap-4  border-dashed border border-[var(--border)] bg-[var(--surface)]/70 p-4 text-left text-[var(--ink)]"
+              className={`absolute left-1/2  cursor-pointer flex flex-col  justify-items-start gap-4 border-double border-2  border-[var(--border)]  bg-[var(--surface)]/70 p-4 text-left text-[var(--ink)]`}
               style={{
                 width: cardW,
                 height: cardH,
@@ -99,19 +102,32 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
                 zIndex: isHover ? 10 : i,
                 opacity: open === c.id ? 0 : 1,
               }}
+              whileHover={{ boxShadow: "0 0 24px rgba(255,149,0,0.5)" }}
             >
+              <div
+                aria-hidden
+                className="pointer-events-none fixed inset-0 mask-[radial-gradient(ellipse_at_center,black_30%,transparent_75%)] "
+
+                style={{
+                  backgroundImage: `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='48'><path d='M14 0L28 8V24L14 32L0 24V8ZM14 32V48' fill='none' stroke='%23ff9500' stroke-opacity='0.2'/></svg>")`,
+                }}
+              ></div>
               <div className="flex flex-col gap-3 ">
                 <span className="font-mono text-xs text-[var(--muted)] ">
                   0{i + 1}
                 </span>
                 <span
-                  className={`text-lg font-semibold sm:text-xl text-[var(--card-${c.color})]`}
+                  className={`text-lg font-semibold sm:text-xl font-mono ]`}
                 >
                   {c.label}
                 </span>
               </div>
-
-              <Icon className="w-[64px]  " />
+              <div
+                className="animate-bounce  fixed inset-x-0 md:top-1/3 top-1/2 left-[30%]"
+                style={{ animationDelay: `${i * 200}ms` }}
+              >
+                <Icon className="w-24 md:w-32" />
+              </div>
             </motion.button>
           );
         })}
@@ -130,9 +146,10 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
             >
               esc
             </button>
-            <h2 className="mt-6 text-2xl font-semibold sm:text-4xl">
-              {CARDS.find((c) => c.id === open)?.label}
+            <h2 className="mt-6 text-2xl font-semibold font-mono sm:text-4xl">
+              {activeCard?.label}
             </h2>
+            {RenderedPage && <RenderedPage />}
           </motion.div>
         )}
       </AnimatePresence>
