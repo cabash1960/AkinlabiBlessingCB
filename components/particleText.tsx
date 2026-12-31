@@ -152,10 +152,10 @@ export default function ParticleText({ texts, theme, focus, extra }: Props) {
       const f = i >= last ? 0 : smooth - i;
 
       // hold each text for a while, then transition in the middle
-      const f2 = Math.min(Math.max((f - 0.5) / 0.4, 0), 1);
+      const f2 = Math.min(Math.max((f - 0.6) / 0.35, 0), 1);
       const e = f2 * f2 * (3 - 2 * f2); // smoothstep
       const burst = Math.sin(f2 * Math.PI); // 0 → 1 → 0
-      const spread = Math.min(w, h) * 0.5;
+      const spread = Math.min(w, h) * 0.7;
 
       mix += ((focusRef.current !== null ? 1 : 0) - mix) * 0.06;
       const fb = Math.sin(mix * Math.PI);
@@ -175,7 +175,7 @@ export default function ParticleText({ texts, theme, focus, extra }: Props) {
         const dx = mouse.x - p.x;
         const dy = mouse.y - p.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 150 && dist > 1) {
+        if (dist < 100 && dist > 1) {
           const force = (150 - dist) / 150;
           p.x += (dx / dist) * force * 4;
           p.y += (dy / dist) * force * 4;

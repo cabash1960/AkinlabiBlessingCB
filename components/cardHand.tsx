@@ -36,7 +36,10 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
         document.documentElement.scrollHeight - window.innerHeight;
       const progress =
         maxScroll > 0 ? (window.scrollY / maxScroll) * (stages - 1) : 0;
-      setVisible(progress > stages - 1.5);
+
+      setVisible(progress > stages - 1.2);
+      console.log(progress);
+      console.log(stages, "i am");
     }
     check();
     window.addEventListener("scroll", check, { passive: true });
@@ -137,19 +140,17 @@ export default function CardHand({ isOpen, open, stages }: CardProps) {
         {open && (
           <motion.div
             layoutId={`card-${open}`}
-            className="fixed inset-x-0 bottom-0 top-[30vh] z-20 overflow-y-auto bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] p-6 text-[var(--ink)] sm:p-12"
+            className="fixed inset-x-0 bottom-0 top-[30vh]  z-20  bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] p-6 text-[var(--ink)] sm:p-12"
             style={{ borderRadius: "24px 24px 0 0" }}
           >
+            {" "}
             <button
               onClick={() => isOpen(null)}
               className="min-h-11 min-w-11 cursor-pointer rounded-lg border border-[var(--border)] px-3 font-mono text-xs text-[var(--muted)] hover:text-[var(--ink)]"
             >
               esc
             </button>
-            <h2 className="mt-6 text-2xl font-semibold font-mono sm:text-4xl">
-              {activeCard?.label}
-            </h2>
-            {RenderedPage && <RenderedPage />}
+            {RenderedPage && <RenderedPage item={activeCard} />}
           </motion.div>
         )}
       </AnimatePresence>

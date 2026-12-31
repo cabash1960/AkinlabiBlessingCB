@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
     });
     return config;
   },
+  images: {
+    remotePatterns: [
+      new URL(
+        "https://res.cloudinary.com/dfsk9idjx/image/upload/v1798658679/Futuristic_Armored_Portrait_on_Transparency_r80spz.png",
+      ),
+    ],
+  },
 
   /* config options here */
   cacheComponents: true,

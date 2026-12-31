@@ -21,7 +21,13 @@ const imageLinks = [
     url: "#",
   },
 ];
-const SocialLinks = () => {
+const SocialLinks = ({
+  theme,
+  onToggle,
+}: {
+  theme: string | undefined;
+  onToggle: () => void;
+}) => {
   return (
     <div className="flex gap-2 pointer-events-auto cursor-pointer! mt-2 z-50">
       {imageLinks.map((link) => (
@@ -37,7 +43,8 @@ const SocialLinks = () => {
             alt={link.alt}
             width={18}
             height={18}
-            className="invert brightness-0 hover:scale-105  hover:rotate-360 transition-all ease-in-out"
+            loading="eager"
+            className={`${theme === "dark" ? "invert" : ""} brightness-0 hover:scale-105  hover:rotate-360 transition-all ease-in-out`}
           />
         </a>
       ))}

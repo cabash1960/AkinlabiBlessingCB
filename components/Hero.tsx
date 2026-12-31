@@ -16,7 +16,7 @@ const texts = [
   "LETS PLAY A GAME",
   "PICK A CARD",
 ];
-const SECTIONS = ["PROJECTS", "EXPERIENCE", "THE OTHER SIDE", "CONTACT"];
+const SECTIONS = ["PROJECTS", "ABOUT", "THE OTHER SIDE", "CONTACT"];
 
 export default function Hero() {
   const { resolvedTheme, setTheme } = useTheme();

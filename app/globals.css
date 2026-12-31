@@ -23,6 +23,7 @@
     --card-3: #9db4ff;
     --card-4: #9db4ff;
     --snow: rgba(255, 240, 225, 0.3);
+    --heading: rgb(133, 52, 11);
 }
 
 [data-theme="light"] {

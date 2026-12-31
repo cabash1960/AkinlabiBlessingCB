@@ -48,7 +48,7 @@ export default function Hud({ stages, theme, onToggleTheme }: Props) {
           <div className="hidden  text-sm sm:block">
             Frontend developer · Lagos
           </div>
-          <SocialLinks />
+          <SocialLinks theme={theme} onToggleTheme={onToggleTheme} />
         </div>
         <ToggleSwitch theme={theme} onToggle={onToggleTheme} />
       </div>
