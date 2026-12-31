@@ -21,13 +21,7 @@ const imageLinks = [
     url: "#",
   },
 ];
-const SocialLinks = ({
-  theme,
-  onToggle,
-}: {
-  theme: string | undefined;
-  onToggle: () => void;
-}) => {
+const SocialLinks = ({ theme }: { theme: string | undefined }) => {
   return (
     <div className="flex gap-2 pointer-events-auto cursor-pointer! mt-2 z-50">
       {imageLinks.map((link) => (
